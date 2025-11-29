@@ -1,0 +1,601 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase - E-Ticket Booking System</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #4dcbc7, #ee157a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: #333;
+        }
+
+        
+        .auth-container {
+            background-color: #FFFDEC;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(105, 77, 77, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .auth-container h1 {
+            color: #3c154d;
+            margin-bottom: 10px;
+        }
+
+        .auth-container .subtitle {
+            color: #721589;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons {
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            cursor: pointer;
+            background-color: #48b5c3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .tab-buttons button:hover,
+        .tab-buttons button.active {
+            background-color: #57a7bc;
+        }
+
+
+        form {
+            display: none;
+        }
+
+        form.active {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 10px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        input[type="button"], .btn {
+            background-color: #3fb3c2;
+            color: white;
+            cursor: pointer;
+            border: none;
+            padding: 12px 20px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        input[type="reset"] {
+            background-color: #8f83c0;
+            color: white;
+            margin-left: 10px;
+        }
+
+        input[type="button"]:hover, .btn:hover {
+            background-color: #543091;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #777;
+        }
+
+        
+        .booking-section {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            background: #e4e4e4;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .booking-section.active {
+            display: block;
+        }
+
+        header {
+            background: linear-gradient(to right, #56d8fc, #025cb1);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #ffe0ff;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        .hero {
+            background: linear-gradient(to left, #04256c, #829ecf);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .search-box {
+            background: #d7e4ff;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .search-box > div {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .routes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .route-card {
+            background: #5a82d1;
+            color: white;
+            padding: 20px;
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .route-card:hover {
+            transform: translateY(-5px);
+        }
+
+        footer {
+            background: #3d3d3d;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 0 0 10px 10px;
+        }
+
+    
+        #results-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+    
+        .passenger-form {
+            background: #d7e4ff;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+    
+        #ticket-box {
+            border: 2px solid #333;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #ticket-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #qr {
+            display: block;
+            margin: 20px auto;
+        }
+
+        
+        @media (max-width: 768px) {
+            .auth-container {
+                padding: 20px;
+                width: 90%;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .routes {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .route-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container" id="auth-section">
+        <h1>Namaste 🙏</h1>
+        <p class="subtitle">from TravelEase ✈️</p>
+
+        <div class="tab-buttons">
+            <button id="login-tab" onclick="showForm('login')">Login</button>
+            <button id="signup-tab" onclick="showForm('signup')">Sign Up</button>
+        </div>
+
+        
+        <form id="login-form" class="active">
+            <table>
+                <tr><td colspan="2"><h3>Login</h3></td></tr>
+                <tr><td><label for="login-username">Username:</label></td><td><input type="text" id="login-username" required></td></tr>
+                <tr><td><label for="login-password">Password:</label></td><td><input type="password" id="login-password" required></td></tr>
+                <tr><td colspan="2">
+                    <input type="button" value="Login" onclick="handleLogin()">
+                    <input type="reset" value="Reset">
+                </td></tr>
+            </table>
+        </form>
+
+        
+        <form id="signup-form">
+            <table>
+                <tr><td colspan="2"><h3>Sign Up</h3></td></tr>
+                <tr><td><label for="signup-name">Full Name:</label></td><td><input type="text" id="signup-name" required></td></tr>
+                <tr><td><label for="signup-email">Email:</label></td><td><input type="email" id="signup-email" required></td></tr>
+                <tr><td><label for="signup-username">Username:</label></td><td><input type="text" id="signup-username" required></td></tr>
+                <tr><td><label for="signup-password">Password:</label></td><td><input type="password" id="signup-password" required></td></tr>
+                <tr><td colspan="2">
+                    <input type="button" value="Sign Up" onclick="handleSignup()">
+                    <input type="reset" value="Reset">
+                </td></tr>
+            </table>
+        </form>
+    </div>
+
+    
+    <div class="booking-section" id="booking-section">
+        <header>
+            <h1>✈ TravelEase – Book Tickets</h1>
+            <nav>
+                <a href="#" onclick="showSection('booking-section')">Home</a>
+                <a href="#" onclick="showSection('results-section')">Bookings</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <h2>Book Your Ticket Easily</h2>
+            <p>Fast • Reliable • Secure</p>
+        </div>
+
+        <div class="search-box">
+            <div>
+                <label for="from">From</label>
+                <input type="text" id="from" placeholder="e.g., Delhi" required>
+            </div>
+            <div>
+                <label for="to">To</label>
+                <input type="text" id="to" placeholder="e.g., Mumbai" required>
+            </div>
+            <div>
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+            </div>
+            <div>
+                <label for="passenger">Passengers</label>
+                <select id="passenger">
+                    <option>1 Passenger</option>
+                    <option>2 Passengers</option>
+                    <option>3 Passengers</option>
+                </select>
+            </div>
+            <button class="btn" onclick="searchTickets()">Search Tickets</button>
+        </div>
+
+        <div class="section">
+            <h2>Popular Routes</h2>
+            <div class="routes">
+                <div class="route-card" onclick="selectRoute('Delhi → Mumbai', '₹3499')">
+                    <h3>Delhi → Mumbai</h3>
+                    <p>₹3499</p>
+                </div>
+                <div class="route-card" onclick="selectRoute('Bangalore → Goa', '₹2799')">
+                    <h3>Bangalore → Goa</h3>
+                    <p>₹2799</p>
+                </div>
+                <div class="route-card" onclick="selectRoute('Delhi → Manali', '₹1999')">
+                    <h3>Delhi → Manali</h3>
+                    <p>₹1999</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>© 2024 TravelEase | All Rights Reserved</footer>
+    </div>
+
+    
+    <div class="booking-section" id="results-section">
+        <header><h1>Available Tickets</h1></header>
+        <div class="section" id="results-container">
+            
+        </div>
+        <button class="btn" onclick="showSection('passenger-section')">Continue</button>
+    </div>
+
+
+    <div class="booking-section" id="passenger-section">
+        <header><h1>Passenger Details</h1></header>
+        <div class="passenger-form">
+            <label for="pname">Full Name</label>
+            <input type="text" id="pname" required>
+
+            <label for="page">Age</label>
+            <input type="number" id="page" min="1" max="120" required>
+
+            <label for="pgender">Gender</label>
+            <select id="pgender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <button class="btn" onclick="generateTicket()">Generate Ticket</button>
+        </div>
+    </div>
+
+
+    <div class="booking-section" id="ticket-section">
+        <header><h1>Your E-Ticket 🎟️</h1></header>
+        <div id="ticket-box">
+            <h2>TravelEase E-Ticket</h2>
+            <p><strong id="t-route"></strong></p>
+            <p>Date: <span id="t-date"></span></p>
+            <p>Passenger: <span id="t-pname"></span></p>
+            <p>Age: <span id="t-age"></span></p>
+            <p>Gender: <span id="t-gender"></span></p>
+            <p>Ticket ID: <span id="t-id"></span></p>
+            <img id="qr" width="160" alt="QR Code">
+        </div>
+        <button class="btn" onclick="downloadTicket()">Download Ticket</button>
+    </div>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+     <script>
+
+
+
+let selectedRoute = "";
+let selectedDate = "";
+let currentUser = null;
+
+
+
+function showForm(type) {
+    document.getElementById("login-form").classList.toggle("active", type === "login");
+    document.getElementById("signup-form").classList.toggle("active", type === "signup");
+
+    document.getElementById("login-tab").classList.toggle("active", type === "login");
+    document.getElementById("signup-tab").classList.toggle("active", type === "signup");
+}
+
+
+
+
+function showSection(id) {
+    document.querySelectorAll(".auth-container, .booking-section")
+        .forEach(el => el.classList.remove("active"));
+    
+    document.getElementById("auth-section").classList.add("hidden");
+    document.getElementById(id).classList.add("active");
+}
+
+
+
+function handleLogin() {
+    const username = document.getElementById("login-username").value;
+    const password = document.getElementById("login-password").value;
+
+    if (!username || !password) {
+        alert("Please enter all fields!");
+        return;
+    }
+
+    currentUser = { username };
+    localStorage.setItem("user", JSON.stringify(currentUser));
+
+    showSection("booking-section")
+}
+
+function handleSignup() {
+    const name = document.getElementById("signup-name").value;
+    const email = document.getElementById("signup-email").value;
+    const username = document.getElementById("signup-username").value;
+    const password = document.getElementById("signup-password").value;
+
+    if (!name || !email || !username || !password) {
+        alert("Please fill all signup fields!");
+        return;
+    }
+
+    currentUser = { name, email, username };
+    localStorage.setItem("user", JSON.stringify(currentUser));
+
+    showSection("booking-section");
+}
+
+
+function selectRoute(route, price) {
+    selectedRoute = route;
+
+    const [from, to] = route.split(" → ");
+    document.getElementById("from").value = from;
+    document.getElementById("to").value = to;
+
+    document.getElementById("date").value = new Date().toISOString().split("T")[0];
+
+    searchTickets();
+}
+
+
+
+function searchTickets() {
+    const from = document.getElementById("from").value;
+    const to = document.getElementById("to").value;
+    selectedDate = document.getElementById("date").value;
+
+    if (!from || !to || !selectedDate) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    selectedRoute = `${from} → ${to}`;
+
+    document.getElementById("results-container").innerHTML = `
+        <div class='route-card'>
+            <h3>${selectedRoute}</h3>
+            <p>₹2499</p>
+            <p>Date: ${selectedDate}</p>
+        </div>
+    `;
+
+    showSection("results-section");
+}
+
+
+
+function generateTicket() {
+    const name = document.getElementById("pname").value;
+    const age = document.getElementById("page").value;
+    const gender = document.getElementById("pgender").value;
+
+    if (!name || !age) {
+        alert("Please fill all passenger fields!");
+        return;
+    }
+
+
+    showSection("ticket-section");
+
+
+    document.getElementById("t-route").innerText = selectedRoute;
+    document.getElementById("t-date").innerText = selectedDate;
+    document.getElementById("t-pname").innerText = name;
+    document.getElementById("t-age").innerText = age;
+    document.getElementById("t-gender").innerText = gender;
+
+    
+    const ticketId = "TE-" + Math.random().toString(36).substr(2, 9).toUpperCase();
+    document.getElementById("t-id").innerText = ticketId;
+
+    
+    const qrText = `TravelEase Ticket
+Route: ${selectedRoute}
+Date: ${selectedDate}
+Name: ${name}
+Ticket ID: ${ticketId}`;
+
+    document.getElementById("qr").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" +
+        encodeURIComponent(qrText);
+}
+
+
+
+function downloadTicket() {
+    html2canvas(document.getElementById("ticket-box")).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "TravelEase_E-Ticket.png";
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+
+</script>
+</body>
+</html>    
